@@ -1,0 +1,838 @@
+@import url('https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
+/* --- GENERAL STYLES & UNIFIED TYPOGRAPHY --- */
+html,
+body,
+p,
+div,
+button,
+input,
+textarea,
+span:not([data-testid="stIconMaterial"]):not(.stIconMaterial),
+li,
+a,
+code,
+pre,
+label,
+td,
+th {
+    font-family: 'Prompt', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+}
+
+/* Restore Streamlit Material Icons font */
+[data-testid="stIconMaterial"],
+.stIconMaterial,
+[data-testid="stIconMaterial"] * {
+    font-family: 'Material Symbols Outlined', 'Material Icons', sans-serif !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Prompt', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-weight: 700 !important;
+}
+
+/* --- LAYOUT & BACKGROUND --- */
+body {
+    background-color: #f8f9fa !important;
+    color: #191c1d !important;
+}
+
+/* --- HIDE STREAMLIT DEFAULTS --- */
+header[data-testid="stHeader"] {
+    background-color: transparent !important;
+    z-index: 99 !important;
+}
+[data-testid="stSidebarCollapseButton"],
+[data-testid="collapsedControl"],
+[data-testid="stSidebarHeader"],
+.e15ve43o8,
+[class*="e15ve43o8"],
+iframe[title="streamlit.components.v1.html"],
+[data-testid="stCustomComponentV1"] {
+    display: none !important;
+    height: 0 !important;
+    width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* --- MAIN CONTENT AREA --- */
+.main {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 100vh !important;
+}
+
+.main .block-container,
+[data-testid="stAppViewBlockContainer"],
+[data-testid="stMainBlockContainer"] {
+    flex: 1 !important;
+    overflow-y: auto !important;
+    padding-top: 58px !important;
+    padding-bottom: 140px !important;
+    max-width: 1100px !important;
+}
+
+/* ================= SIDEBAR (#001a41 Deep Navy - NON-SCROLLING & BOTTOM USER CARD) ================= */
+[data-testid="stSidebarHeader"] {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+section[data-testid="stSidebar"] {
+    background-color: #001a41 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+    width: 280px !important;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2) !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    overflow: hidden !important;
+}
+
+section[data-testid="stSidebar"] > div:first-child {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    overflow: hidden !important;
+}
+
+[data-testid="stSidebarUserContent"],
+.stSidebarUserContent {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    padding-bottom: 1.2rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+}
+
+/* Pull New Chat button completely flush against the top edge of sidebar */
+section[data-testid="stSidebar"] [data-testid="element-container"]:first-child,
+section[data-testid="stSidebar"] .stButton:first-child {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* Move user profile card up with spacing from the bottom edge of sidebar */
+[data-testid="stSidebarUserContent"] > div:last-child {
+    margin-top: auto !important;
+    margin-bottom: 1.2rem !important;
+}
+
+/* Scrollbar in sidebar */
+section[data-testid="stSidebar"] ::-webkit-scrollbar {
+    width: 5px;
+}
+section[data-testid="stSidebar"] ::-webkit-scrollbar-track {
+    background: transparent;
+}
+section[data-testid="stSidebar"] ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+/* Sidebar: Buttons (e.g., New Chat, Actions) */
+section[data-testid="stSidebar"] .stButton > button {
+    background-color: #003399 !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    border: none !important;
+    font-weight: 600 !important;
+    padding: 0.65rem 1rem !important;
+    font-size: 0.88rem !important;
+    box-shadow: 0 4px 12px rgba(0, 51, 153, 0.3) !important;
+    transition: all 0.2s ease-in-out !important;
+    letter-spacing: 0.01em !important;
+}
+
+section[data-testid="stSidebar"] .stButton > button:hover {
+    background-color: #1d4ed8 !important;
+    box-shadow: 0 6px 16px rgba(0, 51, 153, 0.4) !important;
+    transform: translateY(-1px) !important;
+}
+
+section[data-testid="stSidebar"] .stButton > button:active {
+    transform: translateY(0px) !important;
+}
+
+/* ================= TOP HEADER (Fixed 58px Compact) ================= */
+.top-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 58px !important;
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    z-index: 999999 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 1.5rem !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+    box-sizing: border-box !important;
+}
+
+.header-logo-container {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+}
+
+.header-logo-container svg {
+    width: 38px;
+    height: 38px;
+}
+
+.header-title {
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    color: #003399 !important;
+    margin: 0 !important;
+    line-height: 1.15 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+.header-subtitle {
+    font-size: 0.78rem !important;
+    color: #4b5563 !important;
+    margin-top: 1px !important;
+    font-weight: 400 !important;
+}
+
+/* ================= MAIN CONTENT SUB HEADER ================= */
+[data-testid="element-container"]:has(.top-header) {
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+}
+
+[data-testid="element-container"]:has(.main-header-bar),
+[data-testid="stMarkdownContainer"]:has(.main-header-bar) {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+.main-header-bar {
+    position: relative !important;
+    margin-top: 0 !important;
+    z-index: 9999 !important;
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    padding: 0.75rem 1.25rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin-bottom: 1.5rem !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05) !important;
+}
+
+.main-header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.main-header-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #e0e7ff;
+    color: #003399;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.main-header-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.main-header-title {
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: #1f2937;
+}
+
+.main-header-tag {
+    background-color: #dbeafe;
+    color: #1e40af;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 9999px;
+}
+
+.main-header-sub {
+    font-size: 0.78rem;
+    color: #2563eb;
+    margin-top: 1px;
+}
+
+.main-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.tool-btn-dark {
+    background-color: #1f2937;
+    color: #ffffff;
+}
+
+.tool-btn-dark:hover {
+    background-color: #374151;
+}
+
+.tool-btn-primary {
+    background-color: #003399;
+    color: #ffffff;
+}
+
+.tool-btn-primary:hover {
+    background-color: #1d4ed8;
+}
+
+/* ================= CHAT BUBBLES ================= */
+
+/* Hide Streamlit default chat avatars */
+[data-testid="stChatMessageAvatar"],
+[data-testid="stChatMessageAvatarAssistant"],
+[data-testid="stChatMessageAvatarUser"],
+[data-testid*="stChatMessageAvatar"],
+.stChatMessageAvatar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    visibility: hidden !important;
+}
+
+/* User Container Override */
+div[data-testid="stChatMessage"]:has(div[aria-label="Chat message from user"]) {
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    display: block !important;
+}
+
+.user-message-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 1rem 0 1.2rem 0;
+}
+
+.user-bubble-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    max-width: 75%;
+}
+
+.user-chat-bubble {
+    background-color: #003399 !important;
+    color: #ffffff !important;
+    padding: 0.9rem 1.25rem !important;
+    border-radius: 18px 18px 4px 18px !important;
+    box-shadow: 0 2px 10px rgba(0, 51, 153, 0.15) !important;
+    width: fit-content !important;
+}
+
+.user-text {
+    font-size: 0.92rem !important;
+    line-height: 1.6 !important;
+    color: #ffffff !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+}
+
+.user-time-outside {
+    font-size: 0.68rem;
+    color: #94a3b8;
+    margin-top: 4px;
+    text-align: right;
+    padding-right: 2px;
+}
+
+.user-avatar-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #003399;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* ================= ASSISTANT ANSWER CARD (OUTSIDE DOCUMENT LINE SVG ICON) ================= */
+div[data-testid="stChatMessage"]:has(div[aria-label="Chat message from assistant"]),
+div[data-testid="stChatMessage"]:has([aria-label="Chat message from assistant"]) {
+    position: relative !important;
+    background-color: #ffffff !important;
+    color: #191c1d !important;
+    border-radius: 4px 18px 18px 18px !important;
+    padding: 1.1rem 1.3rem !important;
+    margin-top: 0.8rem !important;
+    margin-bottom: 1.2rem !important;
+    margin-left: 48px !important;
+    margin-right: 0 !important;
+    max-width: calc(100% - 48px) !important;
+    box-sizing: border-box !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03) !important;
+    transition: box-shadow 0.2s ease;
+}
+
+div[data-testid="stChatMessage"]:has(div[aria-label="Chat message from assistant"]):hover,
+div[data-testid="stChatMessage"]:has([aria-label="Chat message from assistant"]):hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Outside AI Document Line SVG Icon */
+div[data-testid="stChatMessage"]:has(div[aria-label="Chat message from assistant"])::before {
+    content: '';
+    position: absolute;
+    left: -48px;
+    top: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e0e7ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23003399' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'%3E%3C/path%3E%3Cpolyline points='14 2 14 8 20 8'%3E%3C/polyline%3E%3Cline x1='16' y1='13' x2='8' y2='13'%3E%3C/line%3E%3Cline x1='16' y1='17' x2='8' y2='17'%3E%3C/line%3E%3C/svg%3E") no-repeat center center;
+    border: 1px solid #c7d2fe;
+    box-shadow: 0 2px 6px rgba(0, 51, 153, 0.12);
+}
+
+/* Content Formatting inside Assistant Card */
+div[data-testid="stChatMessage"]:has(div[aria-label="Chat message from assistant"]) p,
+div[data-testid="stChatMessage"]:has(div[aria-label="Chat message from assistant"]) li,
+div[data-testid="stChatMessage"]:has(div[aria-label="Chat message from assistant"]) span,
+div[data-testid="stChatMessage"]:has(div[aria-label="Chat message from assistant"]) div,
+div[data-testid="stChatMessage"]:has(div[aria-label="Chat message from assistant"]) td {
+    color: #1f2937 !important;
+    font-size: 0.92rem !important;
+    line-height: 1.65 !important;
+}
+
+div[data-testid="stChatMessage"]:has(div[aria-label="Chat message from assistant"]) h1,
+div[data-testid="stChatMessage"]:has(div[aria-label="Chat message from assistant"]) h2,
+div[data-testid="stChatMessage"]:has(div[aria-label="Chat message from assistant"]) h3,
+div[data-testid="stChatMessage"]:has(div[aria-label="Chat message from assistant"]) h4 {
+    color: #003399 !important;
+    font-size: 1.02rem !important;
+    font-weight: 700 !important;
+    margin-top: 1rem !important;
+    margin-bottom: 0.4rem !important;
+}
+
+/* Action Footer for AI Card */
+.ai-action-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid #f8fafc;
+}
+
+.ai-action-time {
+    font-size: 0.7rem;
+    color: #94a3b8;
+}
+
+.ai-action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ai-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    color: #64748b;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.ai-action-btn svg {
+    flex-shrink: 0;
+}
+
+.ai-action-btn:hover {
+    color: #1f2937;
+}
+
+.ai-action-like:hover svg {
+    stroke: #10b981;
+}
+
+.ai-action-dislike:hover svg {
+    stroke: #ef4444;
+}
+
+.ai-action-divider {
+    width: 1px;
+    height: 12px;
+    background-color: #cbd5e1;
+}
+
+/* ================= CITATIONS / SOURCES (SUBTLE & COMPACT) ================= */
+div[data-testid="stExpander"] {
+    margin-top: 0.6rem !important;
+    margin-bottom: 0.9rem !important;
+}
+
+.streamlit-expanderHeader {
+    font-size: 0.75rem !important;
+    color: #64748b !important;
+    font-weight: 500 !important;
+    background-color: #f8fafc !important;
+    border-radius: 8px !important;
+    border: 1px solid #f1f5f9 !important;
+    padding: 0.35rem 0.7rem !important;
+    margin-top: 0.5rem !important;
+}
+
+.streamlit-expanderHeader:hover {
+    color: #334155 !important;
+    border-color: #e2e8f0 !important;
+}
+
+.streamlit-expanderContent {
+    background-color: #ffffff !important;
+    border-radius: 0 0 8px 8px !important;
+    border: 1px solid #f1f5f9 !important;
+    border-top: none !important;
+    padding: 0.6rem !important;
+}
+
+.citation-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 2px;
+}
+
+.citation-mini-card {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 5px 10px;
+    background-color: #f8fafc;
+    border: 1px solid #f1f5f9;
+    border-radius: 6px;
+    font-size: 0.74rem !important;
+    color: #64748b !important;
+    transition: background-color 0.2s ease;
+}
+
+.citation-mini-card:hover {
+    background-color: #ffffff;
+    border-color: #e2e8f0;
+}
+
+.citation-mini-file {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+    color: #334155;
+}
+
+.citation-mini-file svg {
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+.citation-mini-meta {
+    color: #64748b;
+}
+
+.citation-mini-sep {
+    color: #cbd5e1;
+    font-size: 0.65rem;
+}
+
+.citation-mini-score {
+    color: #2563eb;
+    font-weight: 500;
+    background: #eff6ff;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.68rem;
+}
+
+/* ================= CHAT INPUT BOX (ALIGNED WITH OUTER CONTAINER) ================= */
+div[data-testid="stBottom"] {
+    max-width: 1100px !important;
+    margin: 0 auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    background-color: transparent !important;
+}
+
+div[data-testid="stBottom"] > div {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+div[data-testid="stChatInput"],
+[data-testid="stChatInputContainer"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    border-radius: 14px !important;
+    border: 1px solid #cbd5e1 !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+    padding: 2px 6px !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+div[data-testid="stChatInput"]:focus-within,
+[data-testid="stChatInputContainer"]:focus-within {
+    border-color: #003399 !important;
+    box-shadow: 0 3px 14px rgba(0, 51, 153, 0.12) !important;
+}
+
+/* Remove duplicate inner borders and backgrounds */
+div[data-testid="stChatInput"] *,
+[data-testid="stChatInputContainer"] * {
+    border: none !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+    outline: none !important;
+}
+
+textarea[data-testid="stChatInputTextArea"],
+div[data-testid="stChatInput"] textarea,
+div[data-testid="stChatInput"] input {
+    font-size: 0.86rem !important;
+    color: #1e293b !important;
+    line-height: 1.4 !important;
+    padding: 4px 8px !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    outline: none !important;
+    resize: none !important;
+}
+
+textarea[data-testid="stChatInputTextArea"]::placeholder {
+    color: #94a3b8 !important;
+}
+
+button[data-testid="stChatInputSubmitButton"] {
+    background-color: #003399 !important;
+    color: #ffffff !important;
+    border-radius: 50% !important;
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: none !important;
+    box-shadow: 0 2px 6px rgba(0, 51, 153, 0.2) !important;
+    transition: all 0.2s ease !important;
+}
+
+button[data-testid="stChatInputSubmitButton"] svg {
+    width: 16px !important;
+    height: 16px !important;
+}
+
+button[data-testid="stChatInputSubmitButton"]:hover:not(:disabled) {
+    background-color: #1d4ed8 !important;
+    transform: scale(1.05);
+}
+
+button[data-testid="stChatInputSubmitButton"]:disabled {
+    background-color: #cbd5e1 !important;
+    color: #94a3b8 !important;
+    opacity: 0.7 !important;
+    box-shadow: none !important;
+}
+
+/* ================= QUICK PROMPT CHIPS ================= */
+.quick-prompts-container {
+    margin-top: 1rem;
+}
+
+.quick-prompts-title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.03em;
+}
+
+div.stButton > button {
+    border-radius: 10px !important;
+}
+
+/* ================= TYPING INDICATOR ================= */
+@keyframes pulse-typing {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.97); }
+}
+
+.typing-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #003399;
+    padding: 0.3rem 0;
+    animation: pulse-typing 1.2s infinite ease-in-out;
+}
+
+/* ================= CITATION MINI CARD ================= */
+.citation-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 4px 0 10px 0;
+    margin: 0;
+}
+
+/* Minimal Scrollbar for horizontal scroll */
+.citation-grid::-webkit-scrollbar {
+    height: 3px;
+}
+.citation-grid::-webkit-scrollbar-track {
+    background: transparent;
+}
+.citation-grid::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 4px;
+}
+
+.citation-mini-card {
+    background: transparent;
+    border: none;
+    padding: 2px 4px;
+    font-size: 0.65rem !important;
+    color: #64748b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    line-height: 1;
+    box-shadow: none;
+}
+
+.citation-mini-card:hover {
+    background: transparent;
+    border: none;
+    color: #003399;
+    box-shadow: none;
+}
+
+.citation-mini-file {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 400;
+}
+
+.citation-mini-file svg {
+    opacity: 0.6;
+    width: 12px !important;
+    height: 12px !important;
+    color: inherit;
+}
+
+/* ================= CITATION EXPANDER HEADER ================= */
+[data-testid="stExpander"] {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+[data-testid="stExpander"] details {
+    border: none !important;
+}
+
+[data-testid="stExpander"] details summary {
+    padding-left: 0 !important;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0 !important;
+}
+
+[data-testid="stExpander"] details summary:hover {
+    background: transparent !important;
+    opacity: 0.8;
+}
+
+[data-testid="stExpander"] details summary [data-testid="stMarkdownContainer"] p,
+[data-testid="stExpander"] details summary p,
+[data-testid="stExpander"] details summary span,
+[data-testid="stExpander"] details summary div {
+    font-size: 0.85rem !important;
+    color: #0044cc !important;
+    font-weight: 500 !important;
+    margin: 0 !important;
+}
+
+[data-testid="stExpander"] details summary [data-testid="stIconMaterial"],
+[data-testid="stExpander"] details summary svg {
+    font-size: 0.85rem !important;
+    width: 0.75rem !important;
+    height: 0.75rem !important;
+    color: #0044cc !important;
+    transform: scale(0.85); /* Force visual reduction */
+}
